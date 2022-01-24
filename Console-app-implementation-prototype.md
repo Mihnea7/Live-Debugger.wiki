@@ -10,12 +10,13 @@ Running the commands at this point is now easy, but how will the user see the ou
 A config file is needed for each client. 
 The commands available to the user will be:
 
-* declarative-linter -f path_to_file => begins SSH transfer of given file to the Jenkins server computer; once completed, sends request with the filename as argument. This leverages the command below. Output of command is sent back as reply
+* `declarative-linter -f path_to_file` => begins SSH transfer of given file to the Jenkins server computer; once completed, sends request with the filename as argument. This leverages the command below. Output of command is sent back as reply
 
-  java -jar jenkins-cli.jar -s URL:PORT  -auth user:password declarative-linter < file
+  `java -jar jenkins-cli.jar -s URL:PORT  -auth user:password declarative-linter < file`
 
-* run-pipeline -n build_number -s path_to_file => begins SSH transfer of given file to the Jenkins server computer; once completed, sends request with the build number and filename as arguments (both can be optional); there is no output, the results can be viewed from the Jenkins URL on a browser. It leverages the Jenkins CLI command
-	java -jar jenkins-cli.jar -s URL:PORT  -authuser:password replay-pipeline job-name -n build_number < file
+* `run-pipeline -n build_number -s path_to_file` => begins SSH transfer of given file to the Jenkins server computer; once completed, sends request with the build number and filename as arguments (both can be optional); there is no output, the results can be viewed from the Jenkins URL on a browser. It leverages the Jenkins CLI command
+
+	`java -jar jenkins-cli.jar -s URL:PORT  -authuser:password replay-pipeline job-name -n build_number < file`
 
 Additional functionality:
-* breakpoint as a keyword => developer can add the breakpoint keyword in the file to rerun the pipeline with (using the run-pipeline command above). A parser will automatically replace the keyword with the actual instruction to run the script that pauses the pipeline and opens a terminal that can be viewed remotely by the user, and interacted with.
+* **breakpoint** as a keyword => developer can add the breakpoint keyword in the file to rerun the pipeline with (using the run-pipeline command above). A parser will automatically replace the keyword with the actual instruction to run the script that pauses the pipeline and opens a terminal that can be viewed remotely by the user, and interacted with.
